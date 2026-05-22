@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Preeti Portfolio</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#08172b;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+
+      position:fixed;
+      top:0;
+
+      width:100%;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:20px 60px;
+
+      background:rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(12px);
+
+      z-index:1000;
+    }
+
+    .logo{
+
+      font-size:32px;
+      font-weight:700;
+      color:#4da8ff;
+    }
+
+    nav ul{
+
+      display:flex;
+      gap:25px;
+
+      list-style:none;
+    }
+
+    nav ul li a{
+
+      color:white;
+      text-decoration:none;
+
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#ff9f43;
+    }
+
+    /* HERO */
+
+    .hero{
+
+      height:100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      text-align:center;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.5),
+      rgba(0,0,0,0.5)),
+
+      url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero-content h1{
+
+      font-size:70px;
+      margin-bottom:20px;
+    }
+
+    .hero-content span{
+      color:#4da8ff;
+    }
+
+    .hero-content p{
+
+      font-size:22px;
+      margin-bottom:35px;
+
+      color:#ddd;
+    }
+
+    .hero-btn{
+
+      padding:15px 35px;
+
+      border:none;
+      border-radius:12px;
+
+      background:#ff9f43;
+
+      color:white;
+
+      font-size:16px;
+      font-weight:600;
+
+      cursor:pointer;
+
+      transition:0.3s;
+    }
+
+    .hero-btn:hover{
+      transform:scale(1.05);
+    }
+
+    /* SECTION */
+
+    section{
+      padding:100px 60px;
+    }
+
+    section h2{
+
+      text-align:center;
+      font-size:45px;
+
+      margin-bottom:50px;
+
+      color:#4da8ff;
+    }
+
+    /* ABOUT */
+
+    .about-content{
+
+      max-width:950px;
+
+      margin:auto;
+
+      text-align:center;
+
+      line-height:1.9;
+
+      font-size:18px;
+
+      color:#ddd;
+    }
+
+    /* SKILLS */
+
+    .skills-container{
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(220px,1fr));
+
+      gap:25px;
+    }
+
+    .skill-card{
+
+      background:rgba(255,255,255,0.08);
+
+      padding:30px;
+
+      border-radius:20px;
+
+      text-align:center;
+
+      transition:0.4s;
+    }
+
+    .skill-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .skill-card i{
+
+      font-size:45px;
+
+      margin-bottom:20px;
+
+      color:#ff9f43;
+    }
+
+    .skill-card h3{
+      margin-bottom:10px;
+    }
+
+    .skill-card p{
+      color:#ddd;
+    }
+
+    /* PROJECTS */
+
+    .projects{
+      background:#10233f;
+    }
+
+    .project-container{
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(320px,1fr));
+
+      gap:30px;
+    }
+
+    .project-card{
+
+      background:rgba(255,255,255,0.08);
+
+      border-radius:20px;
+
+      overflow:hidden;
+
+      transition:0.4s;
+    }
+
+    .project-card:hover{
+      transform:scale(1.03);
+    }
+
+    .project-card img{
+
+      width:100%;
+      height:230px;
+
+      object-fit:cover;
+    }
+
+    .project-content{
+      padding:25px;
+    }
+
+    .project-content h3{
+      margin-bottom:15px;
+    }
+
+    .project-content p{
+
+      color:#ddd;
+
+      margin-bottom:20px;
+
+      line-height:1.7;
+    }
+
+    .project-content button{
+
+      padding:12px 25px;
+
+      border:none;
+      border-radius:10px;
+
+      background:#4da8ff;
+
+      color:white;
+
+      cursor:pointer;
+    }
+
+    /* ACHIEVEMENTS */
+
+    .achievement-container{
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(250px,1fr));
+
+      gap:25px;
+    }
+
+    .achievement-card{
+
+      background:rgba(255,255,255,0.08);
+
+      padding:30px;
+
+      border-radius:20px;
+
+      text-align:center;
+
+      transition:0.4s;
+    }
+
+    .achievement-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .achievement-card i{
+
+      font-size:40px;
+
+      color:#ff9f43;
+
+      margin-bottom:20px;
+    }
+
+    .achievement-card p{
+      color:#ddd;
+      line-height:1.7;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      background:#10233f;
+    }
+
+    .contact-container{
+
+      max-width:700px;
+
+      margin:auto;
+
+      text-align:center;
+    }
+
+    .contact-container p{
+
+      margin:20px 0;
+
+      font-size:18px;
+    }
+
+    .social-icons{
+
+      display:flex;
+      justify-content:center;
+
+      gap:25px;
+
+      margin-top:30px;
+    }
+
+    .social-icons a{
+
+      width:55px;
+      height:55px;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      background:rgba(255,255,255,0.08);
+
+      border-radius:50%;
+
+      color:white;
+
+      font-size:22px;
+
+      text-decoration:none;
+
+      transition:0.3s;
+    }
+
+    .social-icons a:hover{
+
+      background:#ff9f43;
+
+      transform:translateY(-5px);
+    }
+
+    /* FOOTER */
+
+    footer{
+
+      text-align:center;
+
+      padding:20px;
+
+      background:#08172b;
+
+      color:#aaa;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      nav{
+        padding:20px;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+      .hero-content h1{
+        font-size:45px;
+      }
+
+      section{
+        padding:80px 20px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo">
+      Preeti
+    </div>
+
+    <ul>
+
+      <li><a href="#home">Home</a></li>
+
+      <li><a href="#about">About</a></li>
+
+      <li><a href="#skills">Skills</a></li>
+
+      <li><a href="#projects">Projects</a></li>
+
+      <li><a href="#achievements">Achievements</a></li>
+
+      <li><a href="#contact">Contact</a></li>
+
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-content">
+
+      <h1>
+        Hi, I'm
+        <span>Preeti Kumari</span>
+      </h1>
+
+      <p>
+        CSE Data Science Student | Web Developer | AI Enthusiast
+      </p>
+
+      <button class="hero-btn"
+      onclick="showMessage()">
+
+        Hire Me
+
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2>About Me</h2>
+
+    <div class="about-content">
+
+      <p>
+
+        I am a passionate Computer Science Engineering student
+        specializing in Data Science at SRM University.
+
+        I enjoy web development, AI tools, creativity,
+        public speaking, debates, MUNs,
+        photography and learning new technologies.
+
+        My goal is to build impactful projects,
+        improve my technical skills and create
+        innovative solutions using technology and AI.
+
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <h2>My Skills</h2>
+
+    <div class="skills-container">
+
+      <div class="skill-card">
+
+        <i class="fa-brands fa-html5"></i>
+
+        <h3>HTML</h3>
+
+        <p>Building modern website structures beautifully.</p>
+
+      </div>
+
+      <div class="skill-card">
+
+        <i class="fa-brands fa-css3-alt"></i>
+
+        <h3>CSS</h3>
+
+        <p>Designing responsive and aesthetic interfaces.</p>
+
+      </div>
+
+      <div class="skill-card">
+
+        <i class="fa-brands fa-js"></i>
+
+        <h3>JavaScript</h3>
+
+        <p>Creating dynamic and interactive websites.</p>
+
+      </div>
+
+      <div class="skill-card">
+
+        <i class="fa-brands fa-python"></i>
+
+        <h3>Python</h3>
+
+        <p>Problem solving and data science basics.</p>
+
+      </div>
+
+      <div class="skill-card">
+
+        <i class="fa-solid fa-code"></i>
+
+        <h3>C++</h3>
+
+        <p>Strong foundation in programming and DSA.</p>
+
+      </div>
+
+      <div class="skill-card">
+
+        <i class="fa-brands fa-java"></i>
+
+        <h3>Java</h3>
+
+        <p>Object-oriented programming and application development.</p>
+
+      </div>
+
+      <div class="skill-card">
+
+        <i class="fa-solid fa-robot"></i>
+
+        <h3>AI Prompting</h3>
+
+        <p>Creating smart prompts and AI assistant workflows.</p>
+
+      </div>
+
+      <div class="skill-card">
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        <h3>Data Science</h3>
+
+        <p>Exploring analytics and prediction systems.</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section class="projects" id="projects">
+
+    <h2>Projects</h2>
+
+    <div class="project-container">
+
+      <!-- PROJECT 1 -->
+
+      <div class="project-card">
+
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1974&auto=format&fit=crop">
+
+        <div class="project-content">
+
+          <h3>GoFor Miles</h3>
+
+          <p>
+
+            Luxury travel booking platform including
+            flights, trains, hotels, restaurants,
+            food ordering and travel services.
+
+          </p>
+
+          <button onclick="projectAlert()">
+            View Project
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- PROJECT 2 -->
+
+      <div class="project-card">
+
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop">
+
+        <div class="project-content">
+
+          <h3>Portfolio Website</h3>
+
+          <p>
+
+            Responsive personal portfolio website
+            using HTML, CSS and JavaScript
+            with modern UI and animations.
+
+          </p>
+
+          <button onclick="projectAlert()">
+            View Project
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- PROJECT 3 -->
+
+      <div class="project-card">
+
+        <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1974&auto=format&fit=crop">
+
+        <div class="project-content">
+
+          <h3>AgroSmart</h3>
+
+          <p>
+
+            AI-powered crop prediction tool based on
+            seasonal trends, market demand and risk analysis.
+            Includes API integration and AI Assistant features.
+
+          </p>
+
+          <button onclick="projectAlert()">
+            View Project
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+
+  <section id="achievements">
+
+    <h2>Achievements</h2>
+
+    <div class="achievement-container">
+
+      <div class="achievement-card">
+
+        <i class="fa-solid fa-trophy"></i>
+
+        <h3>Hackathon Finalist</h3>
+
+        <p>
+
+          Finalist of Hackstacy Hackathon with innovative
+          technical project ideas.
+
+        </p>
+
+      </div>
+
+      <div class="achievement-card">
+
+        <i class="fa-solid fa-building-columns"></i>
+
+        <h3>IIT Participation</h3>
+
+        <p>
+
+          Participated in technical and innovation events at IIT.
+
+        </p>
+
+      </div>
+
+      <div class="achievement-card">
+
+        <i class="fa-solid fa-microphone"></i>
+
+        <h3>Debates & Public Speaking</h3>
+
+        <p>
+
+          Active participant in debates, quizzes
+          and speaking events.
+
+        </p>
+
+      </div>
+
+      <div class="achievement-card">
+
+        <i class="fa-solid fa-globe"></i>
+
+        <h3>MUN Conferences</h3>
+
+        <p>
+
+          Participated in Model United Nations conferences
+          and improved diplomacy & communication skills.
+
+        </p>
+
+      </div>
+
+      <div class="achievement-card">
+
+        <i class="fa-solid fa-camera"></i>
+
+        <h3>Creative Activities</h3>
+
+        <p>
+
+          Interested in photography,
+          creativity and cultural activities.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+
+    <h2>Contact Me</h2>
+
+    <div class="contact-container">
+
+      <p>
+        📧 Email: yourmail@gmail.com
+      </p>
+
+      <p>
+        📍 India
+      </p>
+
+      <div class="social-icons">
+
+        <a href="#">
+          <i class="fa-brands fa-github"></i>
+        </a>
+
+        <a href="#">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+
+        <a href="#">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © 2026 Preeti Kumari | Portfolio Website
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    function showMessage(){
+
+      alert(
+      "Thank You For Visiting My Portfolio 🚀"
+      );
+
+    }
+
+    function projectAlert(){
+
+      alert(
+      "Project Opening Soon 🚀"
+      );
+
+    }
+
+  </script>
+
+</body>
+</html>
